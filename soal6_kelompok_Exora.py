@@ -1,8 +1,5 @@
-# Soal 6: Aplikasi Kuis Pilihan Ganda
-# Tugas Kelompok - Teknik Pemrograman
+# soal 6 - kuis pilihan ganda
 
-# ===== DATA (list wajib) =====
-# Format: [category, level, question, options, answer]
 questions = [
     ["Python", "Mudah", "Fungsi untuk menampilkan output?", ["input()", "print()", "show()", "echo()"], "B"],
     ["Python", "Mudah", "Tipe data bilangan desimal?", ["int", "str", "float", "bool"], "C"],
@@ -14,8 +11,8 @@ questions = [
     ["Umum TI", "Sedang", "Protokol web yang aman?", ["FTP", "HTTP", "HTTPS", "SMTP"], "C"],
     ["Umum TI", "Sulit", "Bilangan biner dari 13?", ["1101", "1011", "1110", "1001"], "A"],
 ]
-players = []  # [name, category, score, correct, total_questions]
-wrong_count = [0] * len(questions)  # index sama dengan questions
+players = []  
+wrong_count = [0] * len(questions)
 
 CATEGORIES = ["Python", "Umum TI"]
 LEVELS = ["Mudah", "Sedang", "Sulit"]
@@ -28,9 +25,7 @@ STREAK_BONUS = 15
 HARD_PENALTY = 10
 
 
-# ===== VALIDASI INPUT =====
 def input_number(prompt, min_value, max_value):
-    """Minta angka bulat sampai valid. Tidak crash jika user mengetik huruf."""
     while True:
         text = input(prompt).strip()
         if not text.isdigit():
@@ -44,7 +39,6 @@ def input_number(prompt, min_value, max_value):
 
 
 def input_text(prompt):
-    """Minta teks yang tidak boleh kosong."""
     while True:
         text = input(prompt).strip()
         if text == "":
@@ -54,7 +48,6 @@ def input_text(prompt):
 
 
 def input_answer_key():
-    """Minta kunci jawaban A-D."""
     while True:
         key = input("Kunci jawaban (A-D): ").strip().upper()
         if key in LETTERS:
@@ -62,9 +55,7 @@ def input_answer_key():
         print("  Kunci harus A, B, C, atau D.")
 
 
-# ===== PERHITUNGAN =====
 def get_points(level, is_correct):
-    """Poin per jawaban: benar sesuai level, salah 0 kecuali Sulit -10."""
     if is_correct:
         return LEVEL_POINTS[LEVELS.index(level)]
     elif level == "Sulit":
@@ -85,10 +76,9 @@ def get_predicate(percentage):
 
 
 def format_percentage(value):
-    return f"{value:g}%"  # 100 -> 100%, 87.5 -> 87.5%
+    return f"{value:g}%"
 
 
-# ===== KUIS =====
 def show_question(number, question, score):
     print(f"\nSoal {number} [{question[0]} - {question[1]}]  Skor sementara: {score}")
     print(question[2])
@@ -97,7 +87,6 @@ def show_question(number, question, score):
 
 
 def ask_answer(skips_used):
-    """Ulangi sampai jawaban A-D atau L (jika jatah lewati masih ada)."""
     while True:
         answer = input("Jawaban (A/B/C/D, L = lewati): ").strip().upper()
         if answer in LETTERS:
@@ -130,7 +119,7 @@ def start_quiz():
     for i in range(len(questions)):
         question = questions[i]
         if category != "Semua" and question[0] != category:
-            continue  # soal bukan kategori yang dipilih
+            continue
         total += 1
         show_question(i + 1, question, score)
         answer = ask_answer(skips_used)
@@ -164,9 +153,7 @@ def start_quiz():
     players.append([name, category, score, correct, total])
 
 
-# ===== PAPAN PERINGKAT =====
 def sort_players_by_score():
-    """Insertion sort manual (tanpa sort/sorted), skor tertinggi di depan."""
     result = players[:]
     for i in range(1, len(result)):
         current = result[i]
@@ -186,14 +173,12 @@ def show_leaderboard():
     ranked = sort_players_by_score()
     for i in range(len(ranked)):
         if i == 5:
-            break  # tampilkan 5 teratas saja
+            break
         p = ranked[i]
         print(f"{i + 1}. {p[0]:<10}{p[1]:<9}{p[2]:>5}  {p[3]}/{p[4]}")
 
 
-# ===== ADMIN =====
 def check_admin_pin():
-    """PIN maksimal salah 3 kali, lalu kembali ke menu utama."""
     for attempt in range(1, 4):
         if input("PIN admin: ").strip() == ADMIN_PIN:
             return True
@@ -226,7 +211,7 @@ def show_question_statistics():
     most_index = 0
     for i in range(len(questions)):
         print(f"Soal {i + 1:<3}{questions[i][2]:<40} salah {wrong_count[i]} kali")
-        if wrong_count[i] > wrong_count[most_index]:  # '>' => yang lebih dulu menang jika seri
+        if wrong_count[i] > wrong_count[most_index]:  # kalau seri ambil yg duluan
             most_index = i
     if wrong_count[most_index] == 0:
         print("\nBelum ada soal yang dijawab salah.")
